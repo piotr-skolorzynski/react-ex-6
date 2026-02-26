@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { QuestionTimer } from "../components";
 import QUESTIONS from "../questions";
 import quizCompleteImg from "../assets/quiz-complete.png";
 
@@ -25,7 +26,13 @@ export const Quiz = () => {
   return (
     <div id="quiz">
       <div id="question">
+        <QuestionTimer
+          timeout={15000}
+          onTimeout={() => handleSelectAnswer(null)}
+        />
+
         <h2>{QUESTIONS[activeQuestionIndex].text}</h2>
+
         <ul id="answers">
           {shuffledAnswers.map((answer) => (
             <li key={answer} className="answer">
