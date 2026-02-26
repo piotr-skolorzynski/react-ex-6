@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { QuestionTimer } from "../components";
 import QUESTIONS from "../questions";
 import quizCompleteImg from "../assets/quiz-complete.png";
@@ -11,8 +11,16 @@ export const Quiz = () => {
   shuffledAnswers.sort(() => Math.random() - 0.5);
   const quizIsCompleted = activeQuestionIndex === QUESTIONS.length - 1;
 
-  const handleSelectAnswer = (answer) =>
-    setUserAnswers((prevAnswers) => [...prevAnswers, answer]);
+  const handleSelectAnswer = useCallback(function handleSelectAnswer(
+    selectedAnswer,
+  ) {
+    setUserAnswers((prevAnswers) => [...prevAnswers, selectedAnswer]);
+  }, []);
+
+  const handleSkipAnswer = useCallback(
+    () => handleSelectAnswer(null),
+    [handleSelectAnswer],
+  );
 
   if (quizIsCompleted) {
     return (
@@ -26,10 +34,7 @@ export const Quiz = () => {
   return (
     <div id="quiz">
       <div id="question">
-        <QuestionTimer
-          timeout={15000}
-          onTimeout={() => handleSelectAnswer(null)}
-        />
+        <QuestionTimer timeout={15000} onTimeout={handleSkipAnswer} />
 
         <h2>{QUESTIONS[activeQuestionIndex].text}</h2>
 
